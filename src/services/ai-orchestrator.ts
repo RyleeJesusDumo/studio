@@ -7,7 +7,6 @@ import { CandidateResult } from '@/lib/types';
 
 /**
  * Service responsible for orchestrating multiple AI flows to process a resume.
- * Follows SRP by focusing purely on the AI processing pipeline.
  */
 export async function processResume(
   base64Data: string,
@@ -36,6 +35,7 @@ export async function processResume(
       matchScore: scoreResult.matchScore,
       reasoning: scoreResult.reasoning,
       summary: summaryResult.summary,
+      breakdown: scoreResult.breakdown,
       status: 'completed'
     };
   } catch (error) {
@@ -47,14 +47,12 @@ export async function processResume(
       parsedData: {} as any,
       matchScore: 0,
       reasoning: '',
-      summary: ''
+      summary: '',
+      breakdown: { technicalSkills: 0, softSkills: 0, experience: 0 }
     };
   }
 }
 
-/**
- * Internal helper to format parsed resume data into a text block for further analysis.
- */
 function formatResumeText(data: ParseResumeOutput): string {
   return `
     Name: ${data.contactInfo.name}
